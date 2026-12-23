@@ -151,7 +151,7 @@ pub const Adapter = struct {
         if (self.head_cursor < self.head.len) {
             const count = @min(out.len, self.head.len - self.head_cursor);
             for (out[0..count], self.head[self.head_cursor..][0..count]) |*sample, head| {
-                sample.* += head * voice_gain;
+                sample.* += head * voice_gain * self.ring.gain;
             }
             self.head_cursor += count;
             offset = count;

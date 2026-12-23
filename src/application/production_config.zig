@@ -263,7 +263,27 @@ pub const ramped_glide_s: f32 = 0.4;
 /// The gate under the learned drone, from the bench's pick.
 pub const ramped_gate_ms: f32 = 400.0;
 
+/// Insect box 5 20% louder to the ear, asked for on 2026-12-23. Loudness
+/// doubles about every 10 dB, so 20% louder is 10*log2(1.2) = +2.6 dB. The
+/// loudest clip in the folder peaks at -12.6 dBFS, so it reaches about -10.
+pub const insect5_clip_gain: f32 = 1.3537;
+
+/// Voice box 5 8.3 dB down, measured on 2026-10-30 to sit level with daybird.
+/// Restored on 2026-12-23: it was lost with the uncommitted worktree, and the
+/// rebuild without it played voice box 5 that much louder.
+pub const voicebox5_clip_gain: f32 = 0.3833;
+
 const std = @import("std");
+
+test "voice box 5 sits 8.3 dB down" {
+    const db = 20.0 * std.math.log10(voicebox5_clip_gain);
+    try std.testing.expectApproxEqAbs(@as(f32, -8.33), db, 0.01);
+}
+
+test "insect box 5 is 20% louder to the ear" {
+    const db = 20.0 * std.math.log10(insect5_clip_gain);
+    try std.testing.expectApproxEqAbs(@as(f32, 2.63), db, 0.01);
+}
 
 test "the learned model is given a pitch it can actually carry" {
     // Without this, asking for `learned` on the command line gets a drone with

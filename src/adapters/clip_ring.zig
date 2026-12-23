@@ -25,6 +25,9 @@ pub const Ring = struct {
     tags: []u64,
     read_index: std.atomic.Value(usize),
     write_index: std.atomic.Value(usize),
+    /// This stream's level against the others, on top of `voice_gain`. Set
+    /// once before the stream starts, so it needs no atomics.
+    gain: f32 = 1.0,
 
     pub fn init(gpa: std.mem.Allocator) !Ring {
         const samples = try gpa.alloc(f32, ring_capacity);
@@ -97,7 +100,7 @@ pub const Ring = struct {
         for (output[0..count], 0..) |*sample, i| {
             const index = (read + i) % self.samples.len;
             if (self.tags[index] == generation) {
-                sample.* += self.samples[index] * voice_gain;
+                sample.* += self.samples[index] * voice_gain * self.gain;
             }
         }
         self.read_index.store(read + count, .release);

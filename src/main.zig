@@ -256,6 +256,8 @@ fn runComposition(
         }
 
         streams[plant] = try clip_stream.Adapter.init(io, gpa, pools[plant].paths, limit);
+        if (chosen == .insect5) streams[plant].ring.gain = production_config.insect5_clip_gain;
+        if (chosen == .voicebox5) streams[plant].ring.gain = production_config.voicebox5_clip_gain;
         stream_live[plant] = true;
 
         // Before `start`, and never fatal. The heads are what make a touch
