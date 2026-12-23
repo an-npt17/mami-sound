@@ -270,7 +270,8 @@ fn runComposition(
         if (chosen == .insect3 or chosen == .insect5) streams[plant].gain *= production_config.insect_clip_gain;
         if (chosen == .voicebox3) streams[plant].gain *= production_config.voicebox3_clip_gain;
         if (chosen == .voicebox5) streams[plant].gain *= production_config.voicebox5_clip_gain;
-        if (chosen == .noise2 or chosen == .noise4) streams[plant].gain *= production_config.noise_clip_gain;
+        if (chosen == .noise2) streams[plant].gain *= production_config.noise2_clip_gain;
+        if (chosen == .noise4) streams[plant].gain *= production_config.noise_clip_gain;
         stream_live[plant] = true;
 
         // Before `start`, and never fatal. The heads are what make a touch

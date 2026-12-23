@@ -379,10 +379,23 @@ pub const insect_clip_gain: f32 = ten_percent_louder;
 /// Both noise boxes (2 and 4) 10% louder to the ear, asked for on 2026-10-30.
 pub const noise_clip_gain: f32 = ten_percent_louder;
 
+/// A step 20% louder to the ear: 10*log2(1.2) = +2.6 dB.
+const twenty_percent_louder: f32 = 1.3537;
+
+/// Noise box 2 another 20% louder to the ear on top of the noise boxes' shared
+/// step, asked for on 2026-12-23: +4.0 dB in all. The loudest clip peaks at
+/// -10.6 dBFS mono as decoded, so it reaches about -6.6 before `voice_gain`.
+pub const noise2_clip_gain: f32 = noise_clip_gain * twenty_percent_louder;
+
 /// The gate under the learned drone, from the bench's pick.
 pub const ramped_gate_ms: f32 = 400.0;
 
 const std = @import("std");
+
+test "noise box 2 is 20% louder to the ear than noise box 4" {
+    const db = 20.0 * std.math.log10(noise2_clip_gain / noise_clip_gain);
+    try std.testing.expectApproxEqAbs(@as(f32, 2.63), db, 0.01);
+}
 
 test "the learned model is given a pitch it can actually carry" {
     // Without this, asking for `learned` on the command line gets a drone with
